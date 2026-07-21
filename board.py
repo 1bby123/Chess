@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from player import Player
-from piece import Piece, Pawn
+from piece import *
 from collections import deque
 
 @dataclass
@@ -28,7 +28,7 @@ class Board:
 
     def initialisePieces(self):
         self.initialisePawns()
-        #self.initialiseBacklinePieces()
+        self.initialiseBacklinePieces()
 
 
 
@@ -60,9 +60,19 @@ class Board:
     
     def initialiseBacklinePieces(self):
         """helper method to initalise the back line of pieces for a given row"""
-        PieceNames = ["Rook", "Bishop", "Knight", "Queen", "King", "Knight", "Bishop", "Rook"]
+        piece_names = ["Rook", "Bishop", "Knight", "Queen", "King", "Knight", "Bishop", "Rook"]
+        piece_dict = {
+            "Rook": Rook,
+            "Bishop": Bishop,
+            "Knight": Knight,
+            "Queen": Queen,
+            "King": King
+        }
         for i in range(8):
-            piece = Piece()
+            piece = piece_dict[piece_names[i]]("Black")
+            black_piece = piece_dict[piece_names[i]]("White")
+            self.state[0][i] = piece
+            self.state[-1][i] = piece
         
 
 board = Board()
