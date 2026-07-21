@@ -7,3 +7,19 @@ class Piece:
         self.slides = slides
         self.hasMoved = False
 
+
+
+class Pawn(Piece):
+    def __init__(self, colour):
+        super().__init__(
+            name = "Pawn",
+            notation = "",
+            moveVectors = [],
+            colour = colour,
+            slides = False,
+        )
+        self.enPassantVulnerable = False
+        self.isPromoted = False
+
+
+    
