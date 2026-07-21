@@ -38,11 +38,12 @@ class Board:
 
     def initialisePawns(self):
         """helper method to initialise pawns on both sides for a given row"""
-        top_row = self.state[1]
-        bottom_row = self.state[-2]
-        for i in range(len(top_row)):
+        for i in range(8):
             pawn = Pawn("Black")
+            white_pawn = Pawn("White")
             self.state[1][i] = pawn
+            self.state[-2][i] = white_pawn
+
 
     def prettyPrintBoard(self):
         for i in range(8):
@@ -59,7 +60,10 @@ class Board:
     
     def initialiseBacklinePieces(self):
         """helper method to initalise the back line of pieces for a given row"""
-        pass
+        PieceNames = ["Rook", "Bishop", "Knight", "Queen", "King", "Knight", "Bishop", "Rook"]
+        for i in range(8):
+            piece = Piece()
+        
 
 board = Board()
 board.initialiseBoard()
